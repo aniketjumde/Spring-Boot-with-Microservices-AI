@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: Ass03_User_Creditional_DataBase
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/sb01db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
