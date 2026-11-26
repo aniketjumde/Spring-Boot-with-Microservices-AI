@@ -18,8 +18,8 @@ public class GlobalExceptionHandler {
 		 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
 	}
 	
-	@ExceptionHandler(EmployeeAlreadyExistException.class)
-	public ResponseEntity<String> handleEmployeeAlreadyExits(EmployeeAlreadyExistException ex)
+	@ExceptionHandler(EmployeeNotFoundException.class)
+	public ResponseEntity<String> handleEmployeeNotFoundException(EmployeeNotFoundException ex)
 	{
 		
 		//return ResponseEntity<String>("Error : "+ex.getMessage(), HttpStatus.CONFLICT);
