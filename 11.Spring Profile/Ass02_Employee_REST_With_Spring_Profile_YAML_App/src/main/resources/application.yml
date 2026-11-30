@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: Ass01_Employee_REST_With_Spring_Profile_Properties_App
+
+  main:
+    allow-circular-references: true
+
+  profiles:
+    active: prod
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/sb01db
+    username: root
+    password: root
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+
+  cache:
+    type: redis
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+management:
+  endpoint:
+    health:
+      show-details: always
+    shutdown:
+      enabled: true
+
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+server:
+  port: 8081
+---
+
+# DEV ENVIRONMENT
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+server:
+  port: 9090
+
+---
+
+# Test ENVIRONMENT
+
+spring:
+  config:
+    activate:
+      on-profile: qa
+
+server:
+  port: 9095
+
+---
+# UAT ENVIRONMENT
+
+spring:
+  config:
+    activate:
+      on-profile: uat
+
+server:
+  port: 8080
+
+---
+# PROD ENVIRONMENT
+
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+
+server:
+  port: 9696
