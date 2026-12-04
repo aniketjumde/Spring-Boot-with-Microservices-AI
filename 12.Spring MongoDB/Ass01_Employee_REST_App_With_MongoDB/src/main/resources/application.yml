@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: Ass01_Employee_REST_Actuator_App
+  mongodb:
+    uri: mongodb://localhost:27017/sb02db
+server:
+  port: 8081
+
+
+
+
+
